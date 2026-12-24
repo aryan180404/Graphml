@@ -286,7 +286,7 @@ curl localhost:8000/model         # lists the feature names to send, in order
 - Most rows of the paper's table did not match within 0.02.
 - The model chosen on validation for the time-safe track did not have the highest test score. We kept the choice.
 - The data could not be downloaded in the environment where this code was written, so training ran in Google Colab. Colab dropped the machine once, and the run continued from its saved steps.
-- The Docker image has not been built on a developer machine. The GitHub Actions workflow builds it and checks its health, and has not run yet.
+- The first automatic check on GitHub failed. The Docker image could not start without a cache folder, and an ignore rule had left out a test file. Both are fixed.
 - A sceptical review found that old results could be mixed into a new run, that the report could contradict itself, and that the service asked callers for too little of the graph. All three are fixed and tested. See [the review](docs/REVIEW.md).
 - The first version of the plan used all features for the live service. Elliptic's notice made that indefensible, so the time-safe track was added before any score of our own was seen.
 

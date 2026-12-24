@@ -40,6 +40,7 @@ jobs:
           cache-dependency-path: requirements-lock.txt
       - run: pip install "$(grep '^torch==' requirements-lock.txt)" --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-lock.txt
+      - run: pip install nbformat==5.11.1  # only the notebook test needs it
       - run: pip install --no-deps -e .
       - run: python -m pytest
 

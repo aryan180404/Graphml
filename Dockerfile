@@ -14,7 +14,8 @@ RUN pip install -r requirements-lock.txt
 COPY src ./src
 RUN pip install --no-deps .
 COPY public ./public
-ENV FRAUDGRAPH_PAGE=/app/public
+# PyTorch wants a cache folder, and this user has no home folder.
+ENV FRAUDGRAPH_PAGE=/app/public TORCHINDUCTOR_CACHE_DIR=/tmp/torch
 
 RUN useradd --system --no-create-home service
 USER service

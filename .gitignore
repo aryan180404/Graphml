@@ -4,7 +4,7 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
-data/
+/data/
 # Scores from made-up graphs only prove that the code runs. They are never committed.
 results_synthetic/
 artifacts/
