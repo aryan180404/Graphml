@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+data/
+# Scores from made-up graphs only prove that the code runs. They are never committed.
+results_synthetic/
+artifacts/
+artifacts_synthetic/
+results/predictions/
+results/partial/
+*.zip

@@ -1,0 +1,79 @@
+# Everything here runs on small made-up graphs. No real data, no secrets.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install ruff==0.17.8  # pinned, because the default rules change between versions
+      - run: ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: pip install "$(grep '^torch==' requirements-lock.txt)" --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-lock.txt
+      - run: pip install --no-deps -e .
+      - run: python -m pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t fraudgraph .
+      - name: Make a demo model inside the image, so library versions match
+        run: |
+          mkdir -p demo-bundle
+          docker run --rm --user "$(id -u)" -v "$PWD:/work" -w /work fraudgraph \
+            python scripts/benchmark_latency.py --make-demo-bundle --bundle demo-bundle
+      - name: Without permission, the service must refuse the demo model
+        run: |
+          status=0
+          timeout 120 docker run --rm -v "$PWD/demo-bundle:/bundle:ro" fraudgraph > refusal.log 2>&1 || status=$?
+          cat refusal.log
+          test "$status" -ne 0
+          grep -q "trained on made-up data" refusal.log
+      - name: With permission, the container must become healthy and answer
+        run: |
+          docker run -d --name service -p 8000:8000 -e FRAUDGRAPH_ALLOW_DEMO_MODEL=1 \
+            -v "$PWD/demo-bundle:/bundle:ro" fraudgraph
+          for _ in $(seq 60); do
+            state=$(docker inspect -f '{{.State.Health.Status}}' service)
+            if [ "$state" = healthy ]; then break; fi
+            sleep 2
+          done
+          docker logs service
+          test "$state" = healthy
+          test "$(docker exec service id -u)" -ne 0
+          curl --fail --silent http://127.0.0.1:8000/health | tee health.json
+          grep -q '"demo":true' health.json

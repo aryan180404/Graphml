@@ -1,0 +1,31 @@
+{
+  "data_source": "real",
+  "written_at": "2026-12-24T06:39:19+00:00",
+  "method": "difference of mean areas over seeds, resampling whole test time steps",
+  "tracks": {
+    "paper": {
+      "chosen": "random_forest",
+      "rival": "sage",
+      "auprc_difference": 0.13184578856935936,
+      "interval_95": [
+        0.07551620679751879,
+        0.21251042447354512
+      ],
+      "samples": 2000,
+      "steps_compared": 15,
+      "steps_led_by_chosen": 11
+    },
+    "safe": {
+      "chosen": "forest_plus_crossfit",
+      "rival": "random_forest",
+      "auprc_difference": 0.028295666972726785,
+      "interval_95": [
+        0.0024573265592930382,
+        0.05129793412505657
+      ],
+      "samples": 2000,
+      "steps_compared": 15,
+      "steps_led_by_chosen": 7
+    }
+  }
+}

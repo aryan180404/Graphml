@@ -1,0 +1,53 @@
+{
+  "data_source": "real",
+  "measured_at": "2026-12-24T06:40:06+00:00",
+  "model": {
+    "name": "forest_plus_crossfit (safe track)",
+    "kind": "hybrid",
+    "uses_links": true,
+    "time_safe": true,
+    "demo": false,
+    "details": {
+      "trained_on_steps": [
+        1,
+        34
+      ],
+      "seed": 0,
+      "assumed_cost_ratio": 20.0,
+      "results_file": "results/runs/tuned/safe_forest_plus_crossfit_seed0.json"
+    }
+  },
+  "request": {
+    "transactions": 11,
+    "payments": 10,
+    "direct_payers": 5,
+    "features_per_transaction": 57,
+    "median_body_bytes": 13539
+  },
+  "warmup_requests": 100,
+  "sequential": {
+    "requests": 1000,
+    "median_ms": 22.351,
+    "p95_ms": 64.016,
+    "max_ms": 111.939,
+    "requests_per_second": 35.3
+  },
+  "concurrent": null,
+  "machine": {
+    "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "processor_count": 2,
+    "memory_gib": 12.7,
+    "python": "3.13.18"
+  },
+  "libraries": {
+    "fastapi": "0.168.4",
+    "uvicorn": "0.58.0",
+    "pydantic": "2.14.4",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.10.0",
+    "torch_geometric": "2.8.1"
+  },
+  "method": "One uvicorn process. Client and server share one machine, so network time is not included and they compete for the processor. Feature values are random."
+}

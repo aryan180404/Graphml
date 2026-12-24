@@ -1,0 +1,4 @@
+# Vercel needs only the finished page. The Python code is not deployed.
+/*
+!/public
+!/vercel.json

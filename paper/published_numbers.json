@@ -1,0 +1,162 @@
+[
+  {
+    "model": "logistic_regression",
+    "features": "AF",
+    "precision": 0.404,
+    "recall": 0.593,
+    "f1": 0.481,
+    "micro_f1": 0.931,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "logistic_regression",
+    "features": "AF+NE",
+    "precision": 0.537,
+    "recall": 0.528,
+    "f1": 0.533,
+    "micro_f1": 0.945,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "logistic_regression",
+    "features": "LF",
+    "precision": 0.348,
+    "recall": 0.668,
+    "f1": 0.457,
+    "micro_f1": 0.92,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "logistic_regression",
+    "features": "LF+NE",
+    "precision": 0.518,
+    "recall": 0.571,
+    "f1": 0.543,
+    "micro_f1": 0.945,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "random_forest",
+    "features": "AF",
+    "precision": 0.956,
+    "recall": 0.67,
+    "f1": 0.788,
+    "micro_f1": 0.977,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "random_forest",
+    "features": "AF+NE",
+    "precision": 0.971,
+    "recall": 0.675,
+    "f1": 0.796,
+    "micro_f1": 0.978,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "random_forest",
+    "features": "LF",
+    "precision": 0.803,
+    "recall": 0.611,
+    "f1": 0.694,
+    "micro_f1": 0.966,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "random_forest",
+    "features": "LF+NE",
+    "precision": 0.878,
+    "recall": 0.668,
+    "f1": 0.759,
+    "micro_f1": 0.973,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "mlp",
+    "features": "AF",
+    "precision": 0.694,
+    "recall": 0.617,
+    "f1": 0.653,
+    "micro_f1": 0.962,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "mlp",
+    "features": "AF+NE",
+    "precision": 0.78,
+    "recall": 0.617,
+    "f1": 0.689,
+    "micro_f1": 0.967,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "mlp",
+    "features": "LF",
+    "precision": 0.637,
+    "recall": 0.662,
+    "f1": 0.649,
+    "micro_f1": 0.958,
+    "source": "Table 1, page 5",
+    "note": ""
+  },
+  {
+    "model": "mlp",
+    "features": "LF+NE",
+    "precision": 0.6819,
+    "recall": 0.5782,
+    "f1": 0.6258,
+    "micro_f1": 0.986,
+    "source": "Table 1, page 5",
+    "note": "Only row printed to four decimals; micro_f1 0.986 is inconsistent with its precision and recall and is probably an error in the paper."
+  },
+  {
+    "model": "gcn",
+    "features": null,
+    "precision": 0.812,
+    "recall": 0.512,
+    "f1": 0.628,
+    "micro_f1": 0.961,
+    "source": "Table 1, page 5",
+    "note": "Input feature set is not named in the paper, so features is null. Use this row as the plain graph convolutional network target."
+  },
+  {
+    "model": "skip_gcn",
+    "features": null,
+    "precision": 0.812,
+    "recall": 0.623,
+    "f1": 0.705,
+    "micro_f1": 0.966,
+    "source": "Table 1, page 5",
+    "note": "Input feature set is not named in the paper, so features is null."
+  },
+  {
+    "model": "gcn",
+    "features": null,
+    "precision": 0.812,
+    "recall": 0.623,
+    "f1": 0.705,
+    "micro_f1": 0.966,
+    "source": "Table 2, page 5",
+    "note": "Input feature set is not named in the paper, so features is null. Labelled GCN in Table 2 but identical to the Skip-GCN row of Table 1; unresolved. Do not use as the plain GCN target. Micro-averaged precision and recall are both 0.966."
+  },
+  {
+    "model": "evolve_gcn",
+    "features": null,
+    "precision": 0.85,
+    "recall": 0.624,
+    "f1": 0.72,
+    "micro_f1": 0.968,
+    "source": "Table 2, page 5",
+    "note": "Input feature set is not named in the paper, so features is null. May be the skip version; not stated. Micro-averaged precision and recall are both 0.968."
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "data_source": "real",
+  "written_at": "2026-12-24T05:14:10+00:00",
+  "data": "b40cba7dd561b75cb5612b08c600d65ec31ba5fcd31aa6adc5d433c8d796e8eb",
+  "code": "3e45dc0616b3cf9f7cd49852e8c24a79dda6f80934395159771a287859df31b4",
+  "budget": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "paper_graph_epochs": 1000,
+    "paper_mlp_epochs": 200,
+    "tune_graph_epochs": 1000,
+    "tune_mlp_epochs": 1000,
+    "curve_every": 25,
+    "forest_trees": 100,
+    "paper_forest_trees": 50,
+    "bootstrap_samples": 2000,
+    "quick": false
+  }
+}

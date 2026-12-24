@@ -1,0 +1,8 @@
+# Send only what the image needs. Data, models and results stay out.
+*
+!pyproject.toml
+!requirements-lock.txt
+!src
+!public
+**/__pycache__
+**/*.egg-info
